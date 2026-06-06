@@ -1,0 +1,13 @@
+{
+  "name": "telegram-forwarder",
+  "version": "1.0.0",
+  "description": "Userbot Telegram che monitora un canale e inoltra messaggi filtrati ai Messaggi Salvati",
+  "main": "index.js",
+  "type": "module",
+  "scripts": {
+    "start": "node index.js",
+    "setup": "node index.js --setup"
+  },
+  "keywords": ["telegram", "userbot", "gramjs", "forwarder"],
+  "license": "MIT"
+}

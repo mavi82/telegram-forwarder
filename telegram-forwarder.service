@@ -1,0 +1,19 @@
+[Unit]
+Description=Telegram Forwarder Userbot
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+# Sostituisci con il tuo utente e il percorso corretto
+User=YOUR_LINUX_USER
+WorkingDirectory=/home/YOUR_LINUX_USER/telegram-forwarder
+ExecStart=/usr/bin/node /home/YOUR_LINUX_USER/telegram-forwarder/index.js
+Restart=on-failure
+RestartSec=10
+StandardOutput=journal
+StandardError=journal
+SyslogIdentifier=telegram-forwarder
+
+[Install]
+WantedBy=multi-user.target

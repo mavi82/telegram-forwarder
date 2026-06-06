@@ -1,0 +1,5 @@
+node_modules/
+session.txt
+config.json
+*.log
+.env

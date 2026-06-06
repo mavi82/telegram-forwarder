@@ -1,0 +1,81 @@
+{
+  "apiId": 12345678,
+  "apiHash": "il_tuo_api_hash_qui",
+  "canaleTarget": "nome_canale_senza_chiocciola",
+
+  "regole": [
+
+    {
+      "nome": "Venezia con link → Messaggi Salvati",
+      "condizioni": {
+        "operatore": "AND",
+        "checks": [
+          {
+            "tipo": "text_contains",
+            "valori": ["Venezia"],
+            "tutti": false
+          },
+          {
+            "tipo": "has_link"
+          }
+        ]
+      },
+      "azioni": [
+        { "tipo": "forward_to", "destinatario": "me" }
+      ]
+    },
+
+    {
+      "nome": "Allegato con 'report' o 'bollettino' → invia a @mioamico + like",
+      "condizioni": {
+        "operatore": "AND",
+        "checks": [
+          {
+            "tipo": "has_attachment"
+          },
+          {
+            "tipo": "attachment_name_contains",
+            "valori": ["report", "bollettino"],
+            "tutti": false
+          }
+        ]
+      },
+      "azioni": [
+        { "tipo": "forward_to", "destinatario": "mioamico" },
+        { "tipo": "reaction", "emoji": "👍" }
+      ]
+    },
+
+    {
+      "nome": "Messaggio contiene TUTTE le parole: offerta + sconto + Venezia",
+      "condizioni": {
+        "operatore": "AND",
+        "checks": [
+          {
+            "tipo": "text_contains",
+            "valori": ["offerta", "sconto", "Venezia"],
+            "tutti": true
+          }
+        ]
+      },
+      "azioni": [
+        { "tipo": "forward_to", "destinatario": "me" },
+        { "tipo": "reaction", "emoji": "🔥" }
+      ]
+    },
+
+    {
+      "nome": "Qualsiasi allegato → reazione cuore",
+      "condizioni": {
+        "operatore": "AND",
+        "checks": [
+          { "tipo": "has_attachment" }
+        ]
+      },
+      "azioni": [
+        { "tipo": "reaction", "emoji": "❤️" }
+      ]
+    }
+
+  ]
+}
